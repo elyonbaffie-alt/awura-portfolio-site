@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Awurakua Portfolio Design System - Emerald & Gold Elegance */
+
+@layer base {
+  :root {
+    --background: 160 30% 4%;
+    --foreground: 45 30% 95%;
+
+    --card: 160 25% 8%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 160 25% 8%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 45 85% 55%;
+    --primary-foreground: 160 30% 4%;
+
+    --secondary: 160 50% 25%;
+    --secondary-foreground: 45 30% 95%;
+
+    --muted: 160 20% 15%;
+    --muted-foreground: 45 15% 65%;
+
+    --accent: 160 60% 35%;
+    --accent-foreground: 45 30% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 30% 18%;
+    --input: 160 30% 18%;
+    --ring: 45 85% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gold: 45 85% 55%;
+    --gold-light: 45 75% 70%;
+    --gold-dark: 45 90% 40%;
+    --emerald: 160 60% 35%;
+    --emerald-light: 160 50% 45%;
+    --emerald-dark: 160 50% 20%;
+    
+    --gradient-gold: linear-gradient(135deg, hsl(45 90% 50%), hsl(38 85% 45%));
+    --gradient-emerald: linear-gradient(135deg, hsl(160 60% 35%), hsl(160 50% 25%));
+    --gradient-hero: linear-gradient(180deg, hsl(160 30% 6%) 0%, hsl(160 30% 4%) 100%);
+    
+    --shadow-gold: 0 4px 30px -5px hsl(45 85% 55% / 0.3);
+    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 160 30% 6%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 45 85% 55%;
+    --sidebar-primary-foreground: 160 30% 4%;
+    --sidebar-accent: 160 50% 25%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 160 30% 18%;
+    --sidebar-ring: 45 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .btn-gold {
+    @apply bg-primary text-primary-foreground font-medium px-8 py-3 rounded-full transition-all duration-300;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .btn-gold:hover {
+    @apply scale-105;
+    filter: brightness(1.1);
+  }
+
+  .card-elegant {
+    @apply bg-card rounded-2xl p-8 border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32 px-6 md:px-12;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  .gold-underline {
+    position: relative;
+  }
+
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+  }
+}
